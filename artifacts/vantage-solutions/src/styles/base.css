@@ -1,0 +1,117 @@
+/* Leyline site styles, part 1 of 3: what every page shares.
+   The site is printed matter: the homepage is a wall of fly-posters (poster.css) and every other
+   page is the programme you pick up at the gate (programme.css). Same stock, same inks, same faces.
+
+   Everything here is scoped under .lu, the class on each page's root element, so none of it
+   touches /glyphs, which keeps the old stylesheet (site.css) under its own .site class.
+   Document-level rules hang off html.lu-doc, which the page root sets while it is mounted. */
+
+/* Fallbacks cut to the metrics of the real faces, so a late font moves nothing. */
+@font-face{font-family:'Anton FB';src:local('Impact'),local('Haettenschweiler');size-adjust:90%;ascent-override:117.6%;descent-override:32.9%;line-gap-override:0%}
+@font-face{font-family:'Archivo FB';font-stretch:50% 85%;font-weight:100 900;src:local('Arial Narrow Bold'),local('Arial Narrow'),local('HelveticaNeue-CondensedBold');size-adjust:97%}
+@font-face{font-family:'Archivo FB';font-stretch:86% 200%;font-weight:100 900;src:local('Arial'),local('Helvetica Neue');size-adjust:103%}
+
+/* A sheet's four inks: paper, key, and two spot colours. Registered as colours so that a change
+   of inks (the hero flood) cross-fades instead of snapping. */
+@property --p{syntax:'<color>';inherits:true;initial-value:#EEE6D3}
+@property --k{syntax:'<color>';inherits:true;initial-value:#17120F}
+@property --a{syntax:'<color>';inherits:true;initial-value:#F2304A}
+@property --b{syntax:'<color>';inherits:true;initial-value:#2046CF}
+
+html.lu-doc{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:38px;background:#0E0C0B;color-scheme:light}
+html.lu-doc body{margin:0;background:#0E0C0B;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html.lu-doc{scroll-behavior:auto}}
+
+/* Tailwind's base layer (index.css) strips link underlines; printed matter wants them back
+   wherever a rule below does not say otherwise. */
+:where(.lu) a{text-decoration:underline}
+
+.lu{
+  --paper:#EEE6D3;          /* newsprint stock */
+  --ink:#17120F;            /* key black */
+  --red:#F2304A;            /* Leyline burgundy pushed to riso fluoro red */
+  --blue:#2046CF;           /* cobalt spot ink */
+  --wall:#0E0C0B;           /* the hoarding the posters are pasted on */
+  --tape:#E9D9A6;
+  --display:'Anton','Anton FB','Haettenschweiler','Impact','Arial Narrow',sans-serif;
+  --text:'Archivo','Archivo FB','Helvetica Neue',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --slug:38px; --m:10px;
+  color:var(--ink);-webkit-font-smoothing:antialiased;
+
+  *,*::before,*::after{box-sizing:border-box}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  ul,ol{list-style:none}
+  button{font:inherit;color:inherit}
+  .skip{position:fixed;left:8px;top:-60px;z-index:200;background:#fff;color:#000;padding:10px 14px;font:600 14px var(--mono)}
+  .skip:focus{top:8px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .anchor{display:block;height:0}
+
+  /* ── The mark: a line between two nodes ── */
+  .ley{display:flex;align-items:center;width:100%}
+  .ley i{width:5px;height:5px;border-radius:50%;background:var(--red);flex:none}
+  .ley b{height:1.5px;flex:1;background:var(--red)}
+
+  /* ── Slug line: the printer's strip along the top of the sheet doubles as the nav ── */
+  .slug{position:fixed;inset:0 0 auto 0;height:var(--slug);z-index:100;background:var(--wall);color:#EDE6D6;display:flex;align-items:center;gap:18px;padding:0 calc(var(--m) + 8px);font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #2b2623}
+  .slug a{text-decoration:none;white-space:nowrap}
+  .slug .word{font:800 17px/1 var(--text);font-stretch:100%;letter-spacing:-.02em;text-transform:lowercase;display:inline-flex;flex-direction:column;gap:3px}
+  .slug .marks{display:flex;gap:3px;align-items:center;margin-right:auto;color:#8c8377}
+  .slug .marks i{width:14px;height:14px;display:block}
+  .slug .marks .reg{border:1.5px solid currentColor;border-radius:50%;position:relative;margin-right:6px}
+  .slug .marks .reg::before,.slug .marks .reg::after{content:'';position:absolute;background:currentColor;left:50%;top:50%}
+  .slug .marks .reg::before{width:20px;height:1.5px;transform:translate(-50%,-50%)}
+  .slug .marks .reg::after{width:1.5px;height:20px;transform:translate(-50%,-50%)}
+  .slug nav{display:flex;gap:22px;align-items:center}
+  .slug nav a{padding:10px 0;border-bottom:2px solid transparent}
+  .slug nav a:hover{border-bottom-color:var(--red)}
+  .slug nav a.cta{background:var(--red);color:#17120F;padding:8px 12px;font-weight:600;border:0}
+  .slug nav a.cta:hover{background:#EDE6D6}
+  @media (max-width:820px){.slug nav a.opt,.slug .marks span{display:none}.slug{gap:12px}.slug nav{gap:14px}}
+
+  /* ── The last line on the wall, under every page ── */
+  .endline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#B7AEA0;padding:16px calc(var(--m) + 8px) 22px;position:relative;z-index:1;background:var(--wall);font:500 12px/1.35 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+  .endline a{text-underline-offset:3px}
+
+  /* ── Tear: last season's sun-bleached poster, ripped away to show this one (components/Tear.tsx).
+     The old sheet is one layer slid across by --x; its image slides back by the same amount,
+     so only transforms move. ── */
+  .tear{position:relative;background:#F4F0E6;padding:8px 8px 0;margin:0;box-shadow:0 10px 24px rgba(0,0,0,.36);transform:rotate(var(--r,0deg));color:#17120F;--focus:#17120F}
+  .tear>.tape{top:-13px;left:calc(50% - 46px);transform:rotate(-2deg)}
+  .stage{position:relative;aspect-ratio:var(--ar,16/10);overflow:hidden;background:#D9D2C1;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--op,50% 0);pointer-events:none;-webkit-user-drag:none}
+  .stage input[type=range]{position:absolute;left:0;bottom:0;width:100%;height:2px;margin:0;opacity:0;pointer-events:none}
+  .stage:has(input:focus-visible){outline:3px solid #17120F;outline-offset:3px}
+  .rip{position:absolute;inset:0;transform:translate3d(var(--x,50%),0,0);will-change:transform;pointer-events:none}
+  .rip .shade{position:absolute;top:0;bottom:0;left:-30px;width:50px;background:linear-gradient(90deg,#0000,rgba(0,0,0,.42))}
+  .rip .lip{position:absolute;top:0;bottom:0;left:0;width:48px;clip-path:var(--jl);background:#FCF9F0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .36 0 0 0 -1.5 .8'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+  .rip .old{position:absolute;inset:0;overflow:hidden;clip-path:var(--jo)}
+  /* the lifted edge catches the light */
+  .rip .old::after{content:'';position:absolute;inset:0 auto 0 0;width:64px;z-index:4;background:linear-gradient(90deg,rgba(255,252,238,.55),rgba(255,252,238,0))}
+  .oldin{position:absolute;inset:0;transform:translate3d(calc(var(--x,50%)*-1),0,0);will-change:transform}
+  /* the bleach: colour mostly gone, paper yellowed, a light screen of dots, one corner faded harder by the sun */
+  .oldin img{filter:grayscale(.78) sepia(.55) contrast(.86) brightness(1.04)}
+  .oldin::before{content:'';position:absolute;inset:0;z-index:1;mix-blend-mode:multiply;opacity:.8;background:radial-gradient(circle,rgba(104,72,26,.3) 27%,#0000 31%) 0 0/5px 5px,#F4E7BE}
+  .oldin::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(118deg,rgba(255,250,226,.5),#0000 46%),linear-gradient(0deg,rgba(255,250,226,.3),#0000 28%),rgba(228,210,160,.36)}
+  .lab{position:absolute;bottom:12px;z-index:2;font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:7px 10px 6px;border:2.5px solid;pointer-events:none;white-space:nowrap}
+  .lab.n{left:12px;background:#17120F;color:#F4F0E6;border-color:#17120F;transform:rotate(-3deg)}
+  .lab.w{right:12px;z-index:3;color:#5A4620;background:rgba(246,238,208,.9);transform:rotate(3deg)}
+  .grab{position:absolute;left:17px;top:50%;z-index:5;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#17120F;color:#F4F0E6;display:grid;place-items:center;font:600 24px/1 var(--mono);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+  .stage input:focus-visible~.rip .grab{box-shadow:0 0 0 3px #F4F0E6,0 0 0 7px #17120F,0 3px 10px rgba(0,0,0,.45);background:#F2304A;color:#17120F}
+  .hint{position:absolute;left:52px;top:calc(50% - 12px);z-index:5;background:#FFE65C;color:#17120F;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px 5px;white-space:nowrap;transform:rotate(-2deg);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .tear.used .hint{display:none}
+  .pg{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:7px 0 8px}
+  .pg button{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 9px 6px;border:2px solid #17120F;background:transparent;color:#17120F;cursor:pointer}
+  .pg button:hover{background:#E4DCC8}
+  .pg button[aria-pressed=true]{background:#17120F;color:#F4F0E6}
+  .pg .how{margin-left:auto;font:500 11px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#5F574C}
+  /* tabs that only make sense on a wide screen, or only on a phone */
+  @media (min-width:601px){.tab-m{display:none!important}}
+  @media (max-width:600px){
+    .tab-d{display:none!important}
+    /* wide screenshots are shown as an upright slice; phone screenshots in a bezel keep their own shape */
+    .tear:not(.ph) .stage{aspect-ratio:3/4}
+  }
+}

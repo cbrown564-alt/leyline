@@ -145,7 +145,19 @@ button{font:inherit;color:inherit}
 .hero .strap{animation-delay:.28s}.hero .tier.r1{animation-delay:.45s}.hero .tier.r2{animation-delay:.58s}.hero .tier.r3{animation-delay:.7s}.hero .band{animation-delay:.8s}
 .burst{animation:pop .28s .9s cubic-bezier(.3,1.5,.5,1) backwards}
 
-/* flood: one act's inks take over the sheet */
+/* flood: one act's inks take over the sheet. The four inks are registered as colours so a change
+   of act cross-fades instead of snapping. */
+@property --p{syntax:'<color>';inherits:true;initial-value:#EEE6D3}
+@property --k{syntax:'<color>';inherits:true;initial-value:#17120F}
+@property --a{syntax:'<color>';inherits:true;initial-value:#F2304A}
+@property --b{syntax:'<color>';inherits:true;initial-value:#2046CF}
+.hero .paper{transition:--p .22s linear,--k .22s linear,--a .22s linear,--b .22s linear}
+.hero .bill a,.hero .rise{transition:opacity .22s linear}
+/* The bill is set so tight that neighbouring acts' boxes overlap. Dimming an act gives it its own
+   paint layer, which used to lift it over the lit one and steal the pointer back, so the flood
+   flipped between two acts on every mouse move. Every act now always has its own layer, so the
+   stacking order never changes with the flood. */
+.bill a[data-act]{position:relative;z-index:0;isolation:isolate}
 .hero .paper[data-act="eni"]{--p:#0B5C66;--k:#F2EFE2;--a:#C9DD2B;--b:#063E46;--blend:normal;--speck:.25}
 .hero .paper[data-act="lp"]{--p:#DA4712;--k:#1F1410;--a:#F5EDDD;--b:#B5330A;--blend:normal;--speck:.4}
 .hero .paper[data-act="ha"]{--p:#E6E0D2;--k:#1B1B19;--a:#A9832F;--b:#1F3D33;--blend:multiply}
@@ -960,13 +972,17 @@ html.hold .hero *{animation-play-state:paused!important}
 
   // Flood: hover, focus or tap an act and its inks take over the bill.
   var hero=document.getElementById('heroPaper'),touch=false,pinned=null;
-  function set(a){if(a)hero.setAttribute('data-act',a);else hero.removeAttribute('data-act')}
+  // The flood holds while the pointer moves between acts: it changes once, straight from one
+  // act's inks to the next, and only lets go a moment after the pointer has left the bill.
+  var bill=document.getElementById('bill'),offT;
+  function set(a){clearTimeout(offT);if(a)hero.setAttribute('data-act',a);else hero.removeAttribute('data-act')}
+  function release(){clearTimeout(offT);offT=setTimeout(function(){set(pinned)},180)}
+  bill.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')release()});
   $('.bill a[data-act]').forEach(function(a){
     var act=a.dataset.act;
     a.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')set(act)});
-    a.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')set(pinned)});
     a.addEventListener('focus',function(){set(act)});
-    a.addEventListener('blur',function(){set(pinned)});
+    a.addEventListener('blur',release);
     a.addEventListener('pointerdown',function(e){touch=e.pointerType!=='mouse'});
     // On touch the first tap floods the poster; the second follows the link.
     a.addEventListener('click',function(e){if(touch&&pinned!==act){e.preventDefault();pinned=act;set(act)}else{pinned=null}});

@@ -47,7 +47,6 @@
   /* ── Type ── */
   .fit{display:block;white-space:nowrap;font-family:var(--display);font-weight:400;line-height:.86;text-transform:uppercase;letter-spacing:0}
   .fit .fi{display:inline-block}
-  .ov{mix-blend-mode:var(--blend)}
   .mono{font:500 12px/1.35 var(--mono);letter-spacing:.07em;text-transform:uppercase}
   .cond{font-family:var(--text);font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:.005em}
   .wide{font-family:var(--text);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
@@ -161,6 +160,8 @@
   .lp .title{color:var(--a);position:relative}
   .lp .title .fi{position:relative;isolation:isolate}
   .lp .title .off{position:absolute;left:0;top:0;color:#8E2A05;transform:translate(.022em,.03em);z-index:-1}
+  .lp .title .on,.eni .title .on{position:relative}
+  .lp .row .blurb{margin:0 0 14px;font-weight:600}
   .lp .row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2.4cqw,40px);align-items:start;flex:1}
   .lp .fan{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:4px}
   .lp .fan .print:nth-child(1){--r:2deg}.lp .fan .print:nth-child(2){--r:-2.5deg;--tr:5deg}.lp .fan .print:nth-child(3){--r:-1.5deg}.lp .fan .print:nth-child(4){--r:2.5deg}
@@ -273,6 +274,7 @@
   .book .big .off{position:absolute;left:0;top:0;padding-top:.03em;color:var(--b);mix-blend-mode:multiply;transform:translate(.016em,.018em)}
   .book .big .on{position:relative}
   .book .say{position:absolute;left:53%;right:0;bottom:8px}
+  .book .say .blurb{margin-top:8px;font-weight:600}
   .book .lede{font:900 clamp(24px,2.9cqw,42px)/.96 var(--text);font-stretch:62%;text-transform:uppercase}
   .book .mail{display:inline-block;font:900 clamp(17px,1.75cqw,25px)/1 var(--text);font-stretch:75%;margin-top:12px;text-decoration-thickness:3px;text-underline-offset:5px;overflow-wrap:anywhere}
   .book .sunk{position:absolute!important;width:46cqw;aspect-ratio:1;right:-12cqw;top:18%;background:var(--b);mix-blend-mode:multiply;-webkit-mask:var(--ht-sun) center/100% 100% no-repeat;mask:var(--ht-sun) center/100% 100% no-repeat}
@@ -354,8 +356,11 @@
 
 
   /* the one way into the case study */
-  .eni .more{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;font-size:clamp(10.5px,1.02cqw,12px)}
-  .eni .prog{background:var(--a);color:#07363D;font-weight:600;text-decoration:none;padding:7px 10px 6px;white-space:nowrap}
+  .act .more{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;font-size:clamp(10.5px,1.02cqw,12px)}
+  .act .prog{background:var(--k);color:var(--p);font-weight:600;text-decoration:none;padding:7px 10px 6px;white-space:nowrap}
+  .act .prog:hover{background:var(--a)}
+  .eni .prog{background:var(--a);color:#07363D}
+  .lp .more{margin-top:14px}
   @media (min-width:821px) and (max-height:800px){.eni .left{gap:6px}}
   .eni .prog:hover{background:var(--k)}
   /* ── Phone: the poster turns portrait ── */

@@ -25,7 +25,7 @@
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--wall);color:var(--ink);font:500 17px/1.4 var(--text);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 @media (max-width:820px){.slug nav a.opt,.slug .marks span{display:none}.slug{gap:12px}.slug nav{gap:14px}}
 
 /* ── The wall and its sheets ── */
-.wall{padding-top:var(--slug);position:relative}
+.wall{padding-top:var(--slug);position:relative;overflow-x:clip}
 .anchor{display:block;height:0;scroll-margin-top:var(--slug)}
 .sheet{position:sticky;top:var(--stick,var(--slug));min-height:calc(100vh - var(--slug));min-height:calc(100svh - var(--slug));margin:0 var(--m);--rot:0deg;
   --p:var(--paper);--k:var(--ink);--a:var(--red);--b:var(--blue);--blend:multiply;--focus:var(--k)}
@@ -715,7 +715,7 @@ dialog{overflow:visible;margin-top:max(60px,8vh)}
   <span>Prototype: The Line-up · <a href="#top">Back to the bill ↑</a></span>
 </footer>
 
-<dialog id="zoom" aria-label="Screenshot, enlarged"><button type="button" id="zoomClose">Close ✕</button><img id="zoomImg" src="" alt=""></dialog>
+<dialog id="zoom" aria-label="Screenshot, enlarged"><button type="button" id="zoomClose">Close ✕</button><img id="zoomImg" alt=""></dialog>
 
 <script>
 (function(){

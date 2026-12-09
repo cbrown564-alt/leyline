@@ -1,21 +1,20 @@
 import type { ReactNode } from 'react';
-import { SiteHeader, SiteFooter, Ley, usePageTitle } from '@/components/Site';
+import { Booklet, bookLink, Dot, lineUpLink } from '@/components/programme/Booklet';
 import { CONTACT_EMAIL } from '@/lib/mailto';
 
 const Part = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section><h2>{title}</h2><div>{children}</div></section>
+  <section><h2 className="cond">{title}</h2><div className="read">{children}</div></section>
 );
 
 export function PrivacyPolicy() {
-  usePageTitle('Privacy policy — Leyline');
   return (
-    <div className="site wrap">
-      <SiteHeader />
-      <section className="hero" style={{ paddingBottom: 56 }}>
-        <div className="eyebrow"><Ley /><span className="label">Leyline Ltd · Updated 2 August 2026</span></div>
-        <h1 className="display">Privacy policy.</h1>
-        <p className="lede">What we collect, why, and what you can ask us to do with it.</p>
-      </section>
+    <Booklet title="Privacy policy — Leyline" label="Privacy policy" fontSample="PRIVACY POLICY." links={[lineUpLink(), bookLink()]}>
+      <header className="cover">
+        <div className="sun" aria-hidden="true" />
+        <p className="mono kick"><span>Leyline Ltd <Dot /> Updated 2 August 2026</span></p>
+        <h1 className="name">Privacy policy.</h1>
+        <div className="cgrid"><p className="lede">What we collect, why, and what you can ask us to do with it.</p></div>
+      </header>
 
       <div className="policy">
         <Part title="What this covers">
@@ -47,8 +46,6 @@ export function PrivacyPolicy() {
           <p>If we update this policy, the new version goes on this page with a new date.</p>
         </Part>
       </div>
-
-      <div style={{ marginTop: 96, borderTop: '1px solid var(--rule)' }}><SiteFooter /></div>
-    </div>
+    </Booklet>
   );
 }

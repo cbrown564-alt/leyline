@@ -1,17 +1,20 @@
 import { Link } from 'wouter';
-import { SiteHeader, SiteFooter, usePageTitle } from '@/components/Site';
+import { Booklet, bookLink, lineUpLink } from '@/components/programme/Booklet';
 
 export function NotFound() {
-  usePageTitle('Not found — Leyline');
   return (
-    <div className="site wrap">
-      <SiteHeader />
-      <section className="hero" style={{ paddingBottom: 120 }}>
-        <h1 className="display"><span>This page</span> <em>isn’t here.</em></h1>
-        <p className="lede">It may have moved when we rebuilt the site.</p>
-        <div><Link href="/" className="btn">Go to the homepage</Link></div>
-      </section>
-      <SiteFooter />
-    </div>
+    <Booklet title="Not found — Leyline" label="Not found" fontSample="THIS PAGE ISN’T HERE." links={[lineUpLink(), bookLink()]}>
+      <header className="cover">
+        <div className="sun" aria-hidden="true" />
+        <p className="mono kick"><span>Not found</span></p>
+        <h1 className="name">This page<br /><span className="l2">isn’t here.</span></h1>
+        <div className="cgrid">
+          <div className="pitch">
+            <p className="lede">It may have moved when we rebuilt the site.</p>
+            <p className="go"><Link href="/" className="btn">Go to the homepage</Link></p>
+          </div>
+        </div>
+      </header>
+    </Booklet>
   );
 }

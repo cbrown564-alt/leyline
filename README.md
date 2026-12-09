@@ -11,7 +11,22 @@ pnpm install --frozen-lockfile
 pnpm --filter @workspace/vantage-solutions dev
 ```
 
-Open http://localhost:5173. Pages are available at `/`, `/our-work`, `/peace-of-mind`, `/privacy`, and `/local-growth`. Google Fonts requires an internet connection.
+Open http://localhost:5173. Google Fonts requires an internet connection.
+
+## Pages and routes
+
+| Route | Page |
+| --- | --- |
+| `/` | The line-up: the homepage poster. Sections are `#eni`, `#london-potters`, `#hugh-anthony`, `#live-events`, `#running-order`, `#tickets`, `#credits` and `#book`. |
+| `/work/:slug` | A programme: the full write-up of one job. Currently only `/work/eni`. An unknown slug shows the not-found page. |
+| `/privacy` | Privacy policy. |
+| `/glyphs` | The glyph specimen page, with its own stylesheet (`src/site.css`). |
+
+Old addresses still land: `/our-work` goes to `/#work`, `/peace-of-mind` to `/#how`, `/local-growth` to `/`, and the old hashes `#work`, `#how`, `#people` and `#contact` point at their new sections.
+
+The words, figures and screenshots are typed data in `artifacts/vantage-solutions/src/content/`: `lineup.ts` for the homepage and `work.ts` for programmes. Adding a programme, an events screenshot or a person's photo is an edit there; the comments in those files say how. Images live in `artifacts/vantage-solutions/public/images/`.
+
+The static build for GitHub Pages (`VITE_STATIC_SITE=1`, with `BASE_PATH=/leyline/`) has no backend, so the booking form opens the visitor's email app with their message filled in.
 
 The Vite configuration defaults to port 5173 and base path `/`. Set `PORT` and `BASE_PATH` to override them. Development requests to `/api` proxy to `http://127.0.0.1:3001`; set `API_PROXY_TARGET` to use another backend.
 

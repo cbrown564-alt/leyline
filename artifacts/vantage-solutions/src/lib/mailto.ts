@@ -1,20 +1,10 @@
 export const CONTACT_EMAIL = 'hello@leylinedigital.co.uk';
 
-const SUBJECT = 'Consultation enquiry — [your business name]';
+export type Enquiry = { name: string; email: string; message: string };
 
-const BODY = [
-  'Hi Leyline,',
-  '',
-  "We'd like to talk about what you could build for us. A few notes to get started:",
-  '',
-  'What our business does: ',
-  "What's slowing us down: ",
-  'Best time to reach us: ',
-  '',
-  'Thanks,',
-  '',
-].join('\r\n');
-
-// Pre-filled email link with a few starter lines to make writing easy.
-export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(BODY)}`;
-
+/** The email a visitor's own mail app opens with, where the site has no API to post to. */
+export function enquiryMailto({ name, email, message }: Enquiry): string {
+  const subject = `Enquiry from ${name}`;
+  const body = `${message}\r\n\r\n${name}\r\n${email}`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}

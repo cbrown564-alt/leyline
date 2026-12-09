@@ -344,7 +344,7 @@ export const TICKETS: {
   blurb: 'Three project sizes. Typical starting prices. A written quote before any work begins.',
   sizes: [
     { name: 'Small', code: 'SML', from: '£2k', time: '2–4 weeks', text: 'A website refresh, or one tool your team uses every day.', example: { text: "ENI's website", act: 'eni' } },
-    { name: 'Medium', code: 'MED', from: '£5k', time: '1–2 months', text: 'A system that replaces a spreadsheet or a paper process: bookings, stock, quotes.' },
+    { name: 'Medium', code: 'MED', from: '£5k', time: '1–2 months', text: 'A system that replaces a spreadsheet or a paper process: bookings, stock, quotes.', example: { text: "Hugh Anthony's website", act: 'ha' } },
     { name: 'Large', code: 'LRG', from: '£20k', time: '3 months or more', text: 'Software that runs a core part of the business, with several kinds of user.' },
   ],
 };

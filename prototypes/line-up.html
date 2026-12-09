@@ -63,8 +63,8 @@ button{font:inherit;color:inherit}
 .sheet{position:sticky;top:var(--stick,var(--slug));min-height:calc(100vh - var(--slug));min-height:calc(100svh - var(--slug));margin:0 var(--m);--rot:0deg;
   --p:var(--paper);--k:var(--ink);--a:var(--red);--b:var(--blue);--blend:multiply;--focus:var(--k)}
 .sheet{margin-bottom:46vh}.sheet:last-of-type{margin-bottom:0}
-.sheet .back{position:absolute;inset:10px 6px 0;box-shadow:0 -14px 34px rgba(0,0,0,.6);transform:rotate(var(--rot));pointer-events:none}
-.paper{position:relative;min-height:inherit;background:var(--p);color:var(--k);transform:rotate(var(--rot));clip-path:var(--torn,none);isolation:isolate;overflow:hidden;padding:var(--pad);display:flex;flex-direction:column}
+.sheet .back{position:absolute;inset:10px 6px 0;box-shadow:0 -14px 34px rgba(0,0,0,.6);transform:rotate(calc(var(--rot) + var(--in,0)*var(--tilt,1.7deg)));pointer-events:none}
+.paper{position:relative;min-height:inherit;background:var(--p);color:var(--k);transform:rotate(calc(var(--rot) + var(--in,0)*var(--tilt,1.7deg)));clip-path:var(--torn,none);isolation:isolate;overflow:hidden;padding:var(--pad);display:flex;flex-direction:column}
 /* paper fibre, printed under the inks */
 .paper::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 -1.3 .78'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -72,6 +72,9 @@ button{font:inherit;color:inherit}
 .paper::after{content:'';position:absolute;inset:0;z-index:60;pointer-events:none;opacity:var(--speck,.55);mix-blend-mode:screen;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .86 0 0 0 -2.6 1.18'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E")}
 .paper>*{position:relative}
+/* a sheet arrives askew and squares up as it is pasted; the one beneath falls into shadow */
+.sheet:nth-of-type(even){--tilt:-1.7deg}
+.sheet::after{content:'';position:absolute;inset:-2px calc(var(--m)*-1);background:var(--wall);opacity:calc(var(--cov,0)*.6);pointer-events:none;z-index:70}
 .tape{position:absolute;z-index:5;width:92px;height:28px;background:var(--tape);opacity:.86;box-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:none;
   -webkit-mask:linear-gradient(90deg,#0000 0 2px,#000 2px calc(100% - 2px),#0000 0) , repeating-linear-gradient(0deg,#000 0 3px,#0000 3px 4px);-webkit-mask-composite:source-in;mask-composite:intersect}
 .tape.tl{left:26px;top:-9px;transform:rotate(-7deg)}
@@ -129,6 +132,17 @@ button{font:inherit;color:inherit}
 .band .btn.ghost:hover{background:var(--p);color:var(--ink)}
 .band{--focus:var(--p)}
 
+/* first pull: plates drop into register, then the key plate stamps down. Done inside 1.2s. */
+@keyframes plate{from{transform:translate(.16em,-.11em)}}
+@keyframes sunup{from{transform:translate(7vw,-9vh) scale(.78)}}
+@keyframes stamp{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:rotate(48deg) scale(1.8)}}
+.mast .off{animation:plate .75s .1s cubic-bezier(.2,.9,.2,1) backwards}
+.sun{animation:sunup .85s cubic-bezier(.2,.9,.2,1) backwards}
+.hero .presents,.hero .t1,.hero .t2,.hero .t3,.hero .band{animation:stamp .14s steps(2) backwards}
+.hero .presents{animation-delay:.3s}.hero .t1{animation-delay:.45s}.hero .t2{animation-delay:.58s}.hero .t3{animation-delay:.7s}.hero .band{animation-delay:.8s}
+.burst{animation:pop .28s .9s cubic-bezier(.3,1.5,.5,1) backwards}
+
 /* flood: one act's inks take over the sheet */
 .hero .paper[data-act="eni"]{--p:#0B5C66;--k:#F2EFE2;--a:#C9DD2B;--b:#063E46;--blend:normal;--speck:.25}
 .hero .paper[data-act="lp"]{--p:#DA4712;--k:#1F1410;--a:#F5EDDD;--b:#B5330A;--blend:normal;--speck:.4}
@@ -136,6 +150,7 @@ button{font:inherit;color:inherit}
 .hero .paper[data-act="live"]{--p:#0F0F0C;--k:#F2EFE2;--a:#EDFF2F;--b:#FF5B1F;--blend:normal;--speck:.18}
 .hero .paper[data-act] .bill a{opacity:.5}
 .hero .paper[data-act] .rise{opacity:.16}
+.hero .paper[data-act] .burst{visibility:hidden}
 .hero .paper[data-act] .t2{color:var(--k)}
 .hero .paper[data-act="ha"] .rise{opacity:.5}.hero .paper[data-act="ha"] .t2{color:var(--b)}
 .hero .paper[data-act="eni"] .bill a[data-act="eni"],.hero .paper[data-act="lp"] .bill a[data-act="lp"],.hero .paper[data-act="ha"] .bill a[data-act="ha"],.hero .paper[data-act="live"] .bill a[data-act="live"]{opacity:1;color:var(--a)}
@@ -192,6 +207,7 @@ button{font:inherit;color:inherit}
 .eni .stack .p1{width:76%;--r:-1.4deg}
 .eni .stack .p2{position:absolute;width:39%;right:0;top:36%;--r:3deg;--tr:4deg}
 .eni .stack .p3{position:absolute;width:37%;left:36%;bottom:0;--r:-2.5deg}
+.eni .stack .p3 .cap{left:auto;right:8px}
 .eni .htw{left:-3%;bottom:-6%;width:44%;height:50%;--hti:#C9DD2B;--cell:10px;--op:80% 30%;opacity:.4}
 
 /* London Potters: terracotta */
@@ -241,6 +257,7 @@ button{font:inherit;color:inherit}
 .live .bandrow h3{font:400 min(11vw,17.2vh)/.88 var(--display);text-transform:uppercase;white-space:nowrap;flex:none}
 .live .bandrow p{font:800 clamp(14px,1.25vw,18px)/1.15 var(--text);font-stretch:75%;text-transform:uppercase;letter-spacing:.02em;flex:0 1 15em;color:var(--k);align-self:flex-end;padding-bottom:12px}
 .live .bandrow svg{flex:1 1 0;min-width:0;height:110px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.live .bandrow:nth-child(2) p{flex-basis:10.5em}
 .live .quote{font:900 clamp(22px,3vw,44px)/.95 var(--text);font-stretch:62%;text-transform:uppercase;max-width:26em}
 .live .quote em{font-style:normal;color:var(--a)}
 
@@ -266,7 +283,7 @@ button{font:inherit;color:inherit}
 .step:nth-child(5) h3 i{margin-right:14px}
 .step h3 i{font:600 13px/1 var(--mono);font-style:normal;letter-spacing:.08em;padding-top:2px}
 .step p{font:700 clamp(13px,1.2vw,17px)/1.2 var(--text);font-stretch:80%;margin-top:6px;max-width:24em}
-.step.star::after{content:'You try it first';position:absolute;left:-16px;bottom:8px;z-index:2;background:var(--ink);color:var(--paper);font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 9px 6px;transform:rotate(4deg)}
+.step.star::after{content:'You try it first';position:absolute;left:-18px;bottom:-12px;z-index:2;background:var(--ink);color:var(--paper);font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 9px 6px;transform:rotate(4deg)}
 .order .note{position:absolute!important;left:var(--pad);bottom:calc(var(--pad) + 6px);max-width:21em;font:900 clamp(20px,2.3vw,33px)/.98 var(--text);font-stretch:62%;text-transform:uppercase;color:var(--ink);z-index:3!important}
 
 /* Tickets */
@@ -283,7 +300,7 @@ button{font:inherit;color:inherit}
 .tkt .main::after{content:'';position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--ti);mix-blend-mode:multiply;-webkit-mask:var(--ht-lin) left bottom/12px 150px repeat-x;mask:var(--ht-lin) left bottom/12px 150px repeat-x;pointer-events:none}
 .tkt .main>*{position:relative;z-index:1}
 .tkt .admit{display:flex;justify-content:space-between;gap:10px}
-.tkt h3{font:400 min(8.4vw,15vh)/.84 var(--display);text-transform:uppercase;color:#F2304A}
+.tkt h3{font:400 min(6.9vw,15vh)/.84 var(--display);text-transform:uppercase;color:#F2304A}
 .tkt:nth-child(2) h3{color:#2046CF}.tkt:nth-child(3) h3{color:#17120F}
 .tkt .price{font:400 min(7.4vw,13.5vh)/.86 var(--display);text-transform:uppercase;display:flex;align-items:baseline;gap:.14em}
 .tkt .price small{font:900 .3em/1 var(--text);font-stretch:62%;letter-spacing:.04em}
@@ -356,6 +373,7 @@ dialog{overflow:visible;margin-top:max(60px,8vh)}
   :root{--m:5px;--pad:14px}
   .sheet{margin-bottom:34vh}
   .tape{width:64px;height:22px}
+  .sheet{--tilt:1deg}.sheet:nth-of-type(even){--tilt:-1deg}
   .hero .paper{padding-top:12px}
   .mast .fi{display:block}
   .burst{top:auto;bottom:156px;right:12px;width:122px;transform:rotate(-9deg)}.burst b{font-size:27px}
@@ -728,7 +746,18 @@ dialog{overflow:visible;margin-top:max(60px,8vh)}
     for(k=n;k>=0;k--)pts.push((k/n*100).toFixed(2)+'% calc(100% - '+(r()*4.5).toFixed(1)+'px)');
     p.style.setProperty('--torn','polygon('+pts.join(',')+')');
   });
-  function layout(){fit();stick()}
+  // Paste-up: how far each sheet has still to travel (--in) and how far the next has covered it (--cov). Pure function of scroll.
+  var sheets=$('.sheet'),raf=0,calm=matchMedia('(prefers-reduced-motion:reduce)');
+  function paste(){
+    raf=0;var slug=38,span=Math.max(1,innerHeight-slug),tops=sheets.map(function(s){return s.getBoundingClientRect().top});
+    function f(t){return Math.max(0,Math.min(1,(t-slug)/span))}
+    sheets.forEach(function(s,i){
+      s.style.setProperty('--in',calm.matches?0:f(tops[i]).toFixed(3));
+      s.style.setProperty('--cov',i<sheets.length-1?(1-f(tops[i+1])).toFixed(3):0);
+    });
+  }
+  addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(paste)},{passive:true});
+  function layout(){fit();stick();paste()}
   layout();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
   addEventListener('load',layout);

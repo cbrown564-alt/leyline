@@ -40,7 +40,8 @@ function ProgrammePage({ p }: { p: ProgrammeContent }) {
       <header className="cover">
         <div className="sun" aria-hidden="true" />
         <p className="mono kick"><span>Programme<span className="xs"> <Dot /> {p.kind}</span></span><span className="stamp">{p.stamp}</span></p>
-        <h1 className="name" data-fit="" data-max={118}><span className="fi">{p.name[0]}</span><br /><span className="l2">{p.name[1]}</span></h1>
+        {/* Both lines sit in the measured span, so the name is fitted to whichever line is wider. */}
+        <h1 className="name" data-fit="" data-max={118}><span className="fi">{p.name[0]}<br /><span className="l2">{p.name[1]}</span></span></h1>
         <div className="cgrid">
           <div className="pitch">
             <p className="bigline"><Lines of={p.headline} /></p>

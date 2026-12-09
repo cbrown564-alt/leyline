@@ -1,8 +1,10 @@
 // Programme pages: the case studies. Each entry in PROGRAMMES renders at /work/<slug>, and the
-// homepage sheet of the same `act` links to it. To add a second programme, add a second entry:
-// nothing else needs to change.
+// homepage sheet of the same `act` links to it. To add a programme, add an entry: nothing else
+// needs to change.
 //
-// Facts for ENI come from the project repo; see content/case-studies/eni.md.
+// Facts for ENI come from the project repo; see content/case-studies/eni.md. London Potters and
+// Hugh Anthony come from their repos (~/code/london-potters, ~/code/hugh-anthony); see
+// content/case-studies/london-potters.md and hugh-anthony.md for sources and what is left out.
 
 import { HEADLINERS, type HeadlinerId } from './lineup';
 import { phoneShot, shot, type Comparator, type Figure, type Picture } from './types';
@@ -284,6 +286,317 @@ export const PROGRAMMES: Programme[] = [
       },
     ],
     pitch: ['Got a site that is hard to run?', 'Write to us.'],
+  },
+  {
+    // A tender is open and nothing is agreed, so this page says what we built and measured, and
+    // leaves out the client's contacts, budget, and the problems we found on the live site.
+    slug: 'london-potters',
+    act: 'lp',
+    client: 'London Potters',
+    name: ['London', 'Potters'],
+    kind: 'Working demo and design concepts',
+    stamp: 'Concept · active work',
+    headline: ['Keep everything that works.', 'Then make it theirs.'],
+    lede: 'London Potters is a membership association for potters, founded in 1986, with about 440 members. Its website runs memberships, course bookings, members-only offers and a gallery that members keep up themselves. We rebuilt the public site as a working demo on a new system, keeping its look and its addresses, and drew up ideas for what it could become later.',
+    facts: [
+      { term: 'Job', value: 'A working demo of the public site on a new system, and design concepts for a later phase' },
+      { term: 'Client', value: 'Membership association, about 440 members' },
+      { term: 'Since', value: 'November 2026' },
+      { term: 'Status', value: 'Demo and concepts. The live site is unchanged.' },
+    ],
+    inks: { act: '#B5330A', deep: '#8E2A05', bright: '#FFD3A6' },
+    frontispiece: {
+      comparator: {
+        nowLabel: 'Concept',
+        sliderLabel: 'Tear the current London Potters homepage away. Higher values show the concept.',
+        caption: 'Current site → concept',
+        pairs: [
+          {
+            label: 'Home',
+            phoneCrop: '4% 0',
+            before: shot('london-potters/home-before', 'London Potters homepage now: a photo collage beside a grey list of reasons to join'),
+            after: shot('london-potters/home-concept-pebble', "London Potters homepage concept: the logo's orange pebble grown into the layout, framing a member's thrown porcelain bowl", [1600, 1000]),
+          },
+        ],
+      },
+      heading: ['Same pebble.', 'More of the work.'],
+      text: 'The current homepage opens on a collage and a list of reasons to join. The concept grows the orange pebble from the logo into the page and puts a member’s pot in the middle of it. It is an idea for later, not an agreed design.',
+    },
+    sections: [
+      {
+        kind: 'problems',
+        id: 'brief',
+        title: 'The brief',
+        intro: 'The association asked for the work in stages: steady the site first, then simplify it, then add new things. The first stage had four conditions.',
+        items: [
+          { title: 'Keep it running', text: 'Memberships, course bookings, members-only offers, member galleries and member profiles all have to keep working.' },
+          { title: 'Keep its look', text: 'Members know the site. The first stage changes as little of the design as possible.' },
+          { title: 'Make it quicker', text: 'Faster pages on a phone and on a desktop, and a site that meets current standards.' },
+          { title: 'Easier to look after', text: 'Fewer moving parts, and a team that knows how to update it and fix the common problems.' },
+        ],
+      },
+      {
+        kind: 'numbers',
+        id: 'numbers',
+        title: 'The numbers',
+        navLabel: 'Numbers',
+        lead: { value: '100', label: 'in every Lighthouse run.', note: 'Performance, accessibility and best practice: 30 runs over five key pages, on phone and desktop.' },
+        support: [
+          { value: '446', label: 'member profiles.', note: 'Moved across with their pictures, and each at its old address.' },
+          { value: '1,155', label: 'old addresses.', note: 'Every one checked, so old links land in the right place.' },
+          { value: '24', label: 'makers per page.', note: 'Filters stay set when you come back from a profile.' },
+        ],
+        minor: [
+          { value: '357', text: 'pages, news stories, magazine issues and events, moved with the profiles.' },
+          { value: '5,143', text: 'automated checks on content and gallery filters, run on every change.' },
+        ],
+        footnote: 'Lab results on the demo, 10–13 November 2026. Not measurements of the live site.',
+      },
+      {
+        kind: 'did',
+        id: 'did',
+        title: 'What we did',
+        list: {
+          eyebrow: 'Part one',
+          title: 'Working demo',
+          items: [
+            'Rebuilt the public site on EmDash, a modern content system, hosted on Cloudflare.',
+            'Kept the current design, so members would see the same site.',
+            'Moved every public member profile, page, news story, magazine issue and event, each at its old address.',
+            'Made the members gallery page through 24 makers at a time, with filters by name, discipline and area that survive a visit to a profile.',
+            'Gave members a way to edit their own profile and pictures, and checked that one member cannot change another’s.',
+            'Left payments, bookings, accounts and email switched off in the demo, with a note wherever they would appear.',
+            'Repaired contrast, headings and link names flagged by automated accessibility checks.',
+          ],
+        },
+        panels: {
+          eyebrow: 'Part two',
+          title: 'Ideas for later',
+          items: [
+            { title: 'Body and glaze', text: 'A colour system from the pottery itself: clay bodies for the page, one glaze for each accent, and the orange pebble everywhere.', stamp: 'Concept' },
+            { title: 'Members first', text: 'The gallery as a wall of glaze test tiles, one for each maker, and profiles that put the work ahead of the contact details.', stamp: 'Concept' },
+            { title: 'Events on a wheel', text: 'The calendar painted round a banding wheel, turned like a dial on a phone.', stamp: 'Concept' },
+            { title: 'Marks and motion', text: '116 drawn glyphs and 26 small animations, named for what clay does, for a site that feels made by hand.', stamp: 'Concept' },
+          ],
+        },
+      },
+      {
+        kind: 'pages',
+        id: 'pages',
+        title: 'Page by page',
+        navLabel: 'Page by page',
+        intro: 'The concepts, set against today’s pages. They are ideas for a later stage, built with real members, work and events, not designs London Potters has agreed. Drag the torn edge, or use the arrow keys, to pull the current page away.',
+        comparator: {
+          nowLabel: 'Concept',
+          sliderLabel: 'Tear the current London Potters page away. Higher values show the concept.',
+          pairs: [
+            {
+              label: 'Gallery',
+              phoneCrop: '10% 0',
+              note: 'A search form and four photos became a wall of glaze test tiles, one for each maker.',
+              before: shot('london-potters/gallery-before', 'London Potters gallery now: a search form above four member photos'),
+              after: shot('london-potters/gallery-concept-tiles', 'Gallery concept: the members as a wall of glaze test tiles', [1600, 1000]),
+            },
+            {
+              label: 'Profile',
+              aspect: '1350/844',
+              phoneCrop: '30% 0',
+              note: 'The same maker. The concept leads with her work and how she makes it.',
+              before: shot('london-potters/profile-before', 'A member profile now: name, discipline links and a contact box beside a photo of three bowls', [1350, 844]),
+              after: shot('london-potters/profile-concept', 'Profile concept: the same bowls cut into a pebble shape, beside the maker’s name and ways of working', [1600, 1000]),
+            },
+            {
+              label: 'Events',
+              phoneCrop: '20% 0',
+              note: 'A plain list with one upcoming event became a calendar round a banding wheel.',
+              before: shot('london-potters/events-before', 'London Potters events page now: a plain list with one upcoming event'),
+              after: shot('london-potters/events-concept-wheel', 'Events concept: the calendar painted round a banding wheel', [1600, 1000]),
+            },
+          ],
+        },
+      },
+      {
+        kind: 'outcome',
+        id: 'outcome',
+        title: 'Where it stands',
+        items: [
+          'A working demo of the whole public site, hidden from search engines.',
+          'Nothing on the live site has changed.',
+          'The concepts are ideas to talk about, not agreed designs.',
+        ],
+      },
+    ],
+    pitch: ['Need a site steadied without losing what works?', 'Write to us.'],
+  },
+  {
+    // A working build, not yet live. What is planned (the editor, search and analytics, the new
+    // mark, the January launch) is stamped as planned. The build's testimonials are placeholders,
+    // so the screenshots are taken with them hidden.
+    slug: 'hugh-anthony',
+    act: 'ha',
+    client: 'Hugh Anthony',
+    name: ['Hugh', 'Anthony'],
+    kind: 'Website rebuild',
+    stamp: 'Working build',
+    headline: ['Their own buildings first.', 'Easier to shortlist.'],
+    lede: 'Hugh Anthony is a family-run painting, decorating and window restoration contractor, working on London’s historic and listed buildings since 2000. We are rebuilding its website around the buildings it has worked on and the questions a main contractor asks before shortlisting a sub-contractor.',
+    facts: [
+      { term: 'Job', value: 'Website rebuild, then a simple editor, search setup and a new mark' },
+      { term: 'Size', value: 'Medium project' },
+      { term: 'Time', value: 'December 2026 to January 2027' },
+      { term: 'Status', value: 'Working build. Launch planned for January 2027.' },
+    ],
+    inks: { act: '#1F3D33', deep: '#132821', bright: '#D4AE52' },
+    frontispiece: {
+      comparator: {
+        nowLabel: 'Working build',
+        sliderLabel: 'Tear the old Hugh Anthony homepage away. Higher values show more of the new one.',
+        caption: 'Old site → working build, December 2026',
+        pairs: [
+          {
+            label: 'Home',
+            before: shot('hugh-anthony/home-before', 'Hugh Anthony homepage before: a stock photo of the City skyline above the line Quality meets excellence'),
+            after: shot('hugh-anthony/home-after', "Hugh Anthony homepage rebuild: the Theatre Royal Haymarket lit at night, under the line Commercial and heritage decoration for London's finest buildings"),
+            phone: {
+              before: phoneShot('hugh-anthony/phone-home-before', 'Hugh Anthony homepage on a phone before: a stock photo of the City skyline'),
+              after: phoneShot('hugh-anthony/phone-home-after', 'Hugh Anthony homepage on a phone after: the Theatre Royal Haymarket lit at night, with buttons to discuss a package or download the capability statement'),
+            },
+          },
+        ],
+      },
+      heading: ['Stock skyline out.', 'Their own theatre in.'],
+      text: 'The old homepage opened on a stock photo of the City and the line “Quality meets excellence”. The new one opens on the Theatre Royal Haymarket, one of their own jobs, and says in a sentence who they work for: main contractors, estates and building owners.',
+    },
+    sections: [
+      {
+        kind: 'problems',
+        id: 'problem',
+        title: 'The problem',
+        intro: 'The old site was built on Wix: six pages that said little about the work. Four things held it back.',
+        items: [
+          { title: 'Says little', text: 'A stock photo of the City skyline and the line “Quality meets excellence”, with nothing about the buildings or the trades.' },
+          { title: 'Projects led nowhere', text: 'Each job had one photo and three lines. Clicking a project went nowhere, and the gallery photos had no captions.' },
+          { title: 'Trades buried', text: 'Every trade sat in long centred paragraphs on one Services page, so specialist work like gilding and sash repair had no page of its own to be found by.' },
+          { title: 'Too wide', text: 'The pages were laid out on a fixed canvas wider than a phone. On a phone the name and headline were cut off at the right; on a tablet the page ran 213 px off the side.' },
+        ],
+      },
+      {
+        kind: 'numbers',
+        id: 'numbers',
+        title: 'The numbers',
+        navLabel: 'Numbers',
+        lead: { value: '6', label: 'trade pages.', note: 'The old site put every trade on one page.' },
+        support: [
+          { value: '3', label: 'full case studies.', note: 'Contractor, dates, trades and the finishes used, with swatches.' },
+          { value: '13', label: 'buildings on a map.', note: 'All within a mile and a half of Charing Cross.' },
+          { value: '0', unit: 'px', label: 'sideways scroll.', note: 'On all 15 pages, at phone, tablet and desktop widths.' },
+        ],
+        minor: [
+          { value: '15', text: 'pages in the new site. The old one had six.' },
+          { value: '4', text: 'before-and-after sets in the gallery, from a re-gilded royal crest to Victorian glazed tiles.' },
+        ],
+        footnote: 'Counted on the working build, 9 December 2026. Widths checked at 390, 768 and 1440 px.',
+      },
+      {
+        kind: 'did',
+        id: 'did',
+        title: 'What we did',
+        list: {
+          eyebrow: 'Part one',
+          title: 'Website',
+          items: [
+            'Rebuilt the site as plain pages on Cloudflare: Home, Services and six trade pages, Portfolio and three case studies, Gallery, About and Contact.',
+            'Opened the homepage on the Theatre Royal Haymarket, one of their own jobs, with a line on who they work for.',
+            'Drew a map of 13 jobs around Charing Cross. Choose a building to see what was done there.',
+            'Wrote case studies that answer a contractor’s questions: where, for whom, when, which trades, and which finishes, down to the paint and the gold leaf.',
+            'Gave each of the six trades its own page, so specialist work can be found on its own.',
+            'Turned the gallery into before-and-after comparisons and a photo wall that filters by trade.',
+            'Put the phone number, accreditations and the capability statement within one tap of every page.',
+            'Checked all 15 pages at phone, tablet and desktop widths. None scrolls sideways.',
+          ],
+          detail: {
+            picture: phoneShot('hugh-anthony/phone-map-after', 'The map of the work on a phone: numbered pins on the streets of St James’s and Westminster'),
+            caption: ['Detail', 'A map of the work'],
+            lift: 84,
+          },
+        },
+        panels: {
+          eyebrow: 'Part two',
+          title: 'To come',
+          items: [
+            { title: 'Editing', text: 'A simple editor, EmDash, so the team can add a finished job from a phone: photos, building, trades, a short summary, then publish.', stamp: 'Planned' },
+            { title: 'Search', text: 'An audit of how the firm shows up on Google, and the searches contractors actually type, like listed building decorator or sash window repair.', stamp: 'Planned' },
+            { title: 'Analytics', text: 'Privacy-friendly counts of visits, calls, tender enquiries and capability statement downloads, gone through together after the first month.', stamp: 'Planned' },
+            { title: 'A new mark', text: 'A logo drawn from their own buildings, with matching icons for each trade.', stamp: 'In progress' },
+          ],
+        },
+      },
+      {
+        kind: 'pages',
+        id: 'pages',
+        title: 'Page by page',
+        navLabel: 'Page by page',
+        intro: 'Every page was rebuilt around the work. Drag the torn edge, or use the arrow keys, to pull the old page away.',
+        comparator: {
+          nowLabel: 'Working build',
+          sliderLabel: 'Tear the old Hugh Anthony page away. Higher values show more of the new one.',
+          pairs: [
+            {
+              label: 'Services',
+              phoneCrop: '8% 0',
+              note: 'Long centred paragraphs became six trades, each with its own page.',
+              before: shot('hugh-anthony/services-before', 'Hugh Anthony services before: Our services, above a long centred paragraph about external painting'),
+              after: shot('hugh-anthony/services-after', 'Hugh Anthony services after: Six specialist trades, one point of accountability, above cards for each trade'),
+            },
+            {
+              label: 'Projects',
+              phoneCrop: '8% 0',
+              note: 'One photo and three lines became a case study with contractor, dates, trades and finishes.',
+              before: shot('hugh-anthony/portfolio-before', 'Hugh Anthony portfolio before: small thumbnails with a line of text each'),
+              after: shot('hugh-anthony/haymarket-after', 'Theatre Royal Haymarket case study: location, main contractor, dates, trades and the finishes used, with paint swatches'),
+            },
+            {
+              label: 'Gallery',
+              phoneCrop: '8% 0',
+              note: 'A strip of uncaptioned photos became before-and-after sets.',
+              before: shot('hugh-anthony/gallery-before', 'Hugh Anthony gallery before: a strip of photos with no captions'),
+              after: shot('hugh-anthony/gallery-after', 'Gallery after: before and after photos of a royal crest re-gilded in 23.5 carat gold leaf'),
+            },
+          ],
+        },
+        phones: {
+          eyebrow: 'In the hand',
+          title: 'On a phone',
+          text: [
+            'Contractors check a sub-contractor on site, on a phone. The new homepage opens on the work and two buttons: discuss a package, or download the capability statement.',
+          ],
+          comparators: [
+            {
+              nowLabel: 'Working build',
+              sliderLabel: 'Tear the old Hugh Anthony phone homepage away. Higher values show more of the new one.',
+              caption: 'Home',
+              pairs: [{
+                label: 'Home',
+                aspect: '780/1688',
+                before: phoneShot('hugh-anthony/phone-home-before', 'Hugh Anthony homepage on a phone before: a stock photo of the City skyline'),
+                after: phoneShot('hugh-anthony/phone-home-after', 'Hugh Anthony homepage on a phone after: the Theatre Royal Haymarket lit at night, with buttons to discuss a package or download the capability statement'),
+              }],
+            },
+          ],
+        },
+      },
+      {
+        kind: 'outcome',
+        id: 'outcome',
+        title: 'Where it stands',
+        items: [
+          'All 15 pages built and working, ahead of launch.',
+          'Soft launch planned for the first half of January 2027, for the team to try it.',
+          'Full launch at the end of January, with the first month’s numbers.',
+        ],
+      },
+    ],
+    pitch: ['Is your best work hidden on your website?', 'Write to us.'],
   },
 ];
 

@@ -60,7 +60,7 @@ export type Headliner = {
 };
 
 // A headliner's sheet links to its programme page when one exists in work.ts with the same `act`.
-// Today that is ENI only.
+// All three headliners have one.
 
 export const HEADLINERS: Headliner[] = [
   {
@@ -175,13 +175,13 @@ export const HEADLINERS: Headliner[] = [
     name: 'Hugh Anthony',
     title: { wide: ['Hugh Anthony'], phone: ['Hugh', 'Anthony'] },
     kind: 'Website rebuild',
-    detail: 'Painting, decorating and sash restoration',
+    detail: 'Painting, decorating and window restoration',
     stamp: 'Working build',
-    headline: ["Redecoration for London's historic and listed buildings. Est. 2000."],
+    headline: ["Commercial and heritage decoration for London's finest buildings. Est. 2000."],
     figures: [
-      { value: '1.26', unit: 's', text: 'mobile load. The old site took 4.8 to 9.4 s.' },
-      { value: '0', unit: 'px', text: 'sideways scroll on any screen. The old one ran 591 px over on a phone.' },
-      { value: 'Pre-qual', wordy: true, text: 'pack builder. Contractors tick what their form asks for and save a PDF.' },
+      { value: '0', unit: 'px', text: 'sideways scroll on all 15 pages, phone to desktop. The old site ran 213 px over on a tablet.' },
+      { value: '6', text: 'trade pages, each with its own address. The old site put every trade on one page.' },
+      { value: '13', text: 'London buildings on a map of the work. Choose one to see what was done there.' },
     ],
     comparator: {
       nowLabel: 'Working build',
@@ -191,29 +191,29 @@ export const HEADLINERS: Headliner[] = [
         {
           label: 'Home',
           before: shot('hugh-anthony/home-before', 'Hugh Anthony homepage before: a stock photo of the City skyline above the line Quality meets excellence'),
-          after: shot('hugh-anthony/home-after', "Hugh Anthony homepage rebuild: Redecoration for London's historic and listed buildings, beside a photo of Stornoway House"),
+          after: shot('hugh-anthony/home-after', "Hugh Anthony homepage rebuild: the Theatre Royal Haymarket lit at night, under the line Commercial and heritage decoration for London's finest buildings"),
           phone: {
             before: phoneShot('hugh-anthony/phone-home-before', 'Hugh Anthony homepage before: a stock photo of the City skyline above the line Quality meets excellence'),
-            after: phoneShot('hugh-anthony/phone-home-after', "Hugh Anthony homepage rebuild: Redecoration for London's historic and listed buildings, beside a photo of Stornoway House"),
+            after: phoneShot('hugh-anthony/phone-home-after', "Hugh Anthony homepage rebuild: the Theatre Royal Haymarket lit at night, under the line Commercial and heritage decoration for London's finest buildings"),
           },
         },
         {
           label: 'Projects',
           before: shot('hugh-anthony/portfolio-before', 'Hugh Anthony portfolio before: small thumbnails with a line of text each'),
-          after: shot('hugh-anthony/project-after', 'Stornoway House case study page with location, grade, trades and colour swatches'),
-          phoneCrop: '28% 0',
+          after: shot('hugh-anthony/haymarket-after', 'Theatre Royal Haymarket case study: location, main contractor, dates, trades and the finishes used, with paint swatches'),
+          phoneCrop: '20% 0',
         },
         {
-          label: 'For contractors',
+          label: 'Gallery',
           before: shot('hugh-anthony/gallery-before', 'Hugh Anthony gallery before: a strip of photos with no captions'),
-          after: shot('hugh-anthony/prequal-after', 'Pre-qual pack builder: contractors tick items and get a tailored PDF'),
+          after: shot('hugh-anthony/gallery-after', 'Gallery rebuild: before and after photos of a royal crest re-gilded in 23.5 carat gold leaf'),
           phoneCrop: '16% 0',
         },
       ],
     },
     paste: {
       title: 'Hugh Anthony',
-      caption: 'Working build · 1.26 s mobile load · 0 px overflow',
+      caption: 'Working build · 15 pages · launch planned for January 2027',
       picture: shot('hugh-anthony/home-after', ''),
     },
     card: { background: '#1F3D33', ink: '#E6E0D2' },

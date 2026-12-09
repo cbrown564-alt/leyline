@@ -18,7 +18,7 @@ Open http://localhost:5173. Google Fonts requires an internet connection.
 | Route | Page |
 | --- | --- |
 | `/` | The line-up: the homepage poster. Sections are `#eni`, `#london-potters`, `#hugh-anthony`, `#live-events`, `#running-order`, `#tickets`, `#credits` and `#book`. |
-| `/work/:slug` | A programme: the full write-up of one job. Currently only `/work/eni`. An unknown slug shows the not-found page. |
+| `/work/:slug` | A programme: the full write-up of one job: `/work/eni`, `/work/london-potters` and `/work/hugh-anthony`. An unknown slug shows the not-found page. |
 | `/privacy` | Privacy policy. |
 | `/glyphs` | The glyph specimen page, with its own stylesheet (`src/site.css`). |
 

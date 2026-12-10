@@ -429,22 +429,21 @@ export const PROGRAMMES: Programme[] = [
     pitch: ['Need a site steadied without losing what works?', 'Write to us.'],
   },
   {
-    // A working build, not yet live. What is planned (the editor, search and analytics, the new
-    // mark, the January launch) is stamped as planned. The build's testimonials are placeholders,
-    // so the screenshots are taken with them hidden.
+    // Not yet live: the CMS build is on staging. Each part-two panel is stamped with how far it
+    // has got. Screenshots are from the CMS build on staging, 10 December 2026.
     slug: 'hugh-anthony',
     act: 'ha',
     client: 'Hugh Anthony',
     name: ['Hugh', 'Anthony'],
     kind: 'Website rebuild',
-    stamp: 'Working build',
+    stamp: 'On staging',
     headline: ['Their own buildings first.', 'Easier to shortlist.'],
     lede: 'Hugh Anthony is a family-run painting, decorating and window restoration contractor, working on London’s historic and listed buildings since 2000. We are rebuilding its website around the buildings it has worked on and the questions a main contractor asks before shortlisting a sub-contractor.',
     facts: [
-      { term: 'Job', value: 'Website rebuild, then a simple editor, search setup and a new mark' },
+      { term: 'Job', value: 'Website rebuild on a system the team can edit, search setup and a new mark' },
       { term: 'Size', value: 'Medium project' },
       { term: 'Time', value: 'December 2026 to January 2027' },
-      { term: 'Status', value: 'Working build. Launch planned for January 2027.' },
+      { term: 'Status', value: 'On staging. Launch planned for January 2027.' },
     ],
     inks: { act: '#1F3D33', deep: '#132821', bright: '#D4AE52' },
     frontispiece: {
@@ -485,17 +484,19 @@ export const PROGRAMMES: Programme[] = [
         id: 'numbers',
         title: 'The numbers',
         navLabel: 'Numbers',
-        lead: { value: '6', label: 'trade pages.', note: 'The old site put every trade on one page.' },
+        lead: { value: '2.2', unit: 's', label: 'to load on a phone.', note: 'The homepage’s main photo, in Lighthouse’s mobile test. The old site took 3.7 to 4.9\u00a0s.' },
         support: [
+          { value: '6', label: 'trade pages.', note: 'The old site put every trade on one page.' },
           { value: '3', label: 'full case studies.', note: 'Contractor, dates, trades and the finishes used, with swatches.' },
-          { value: '13', label: 'buildings on a map.', note: 'All within a mile and a half of Charing Cross.' },
-          { value: '0', unit: 'px', label: 'sideways scroll.', note: 'On all 15 pages, at phone, tablet and desktop widths.' },
+          { value: '0', unit: 'px', label: 'sideways scroll.', note: 'On all 16 pages, at phone, tablet and desktop widths.' },
         ],
         minor: [
-          { value: '15', text: 'pages in the new site. The old one had six.' },
-          { value: '4', text: 'before-and-after sets in the gallery, from a re-gilded royal crest to Victorian glazed tiles.' },
+          { value: '450', text: 'KB to download the homepage. The old one is 1.3\u00a0MB.' },
+          { value: '99', text: 'or 100 for performance in every Lighthouse run. The old homepage scored 82 to 89 on a phone.' },
+          { value: '16', text: 'pages in the new site. The old one had six.' },
+          { value: '13', text: 'buildings on a map of the work, all within a mile and a half of Charing Cross.' },
         ],
-        footnote: 'Counted on the working build, 9 December 2026. Widths checked at 390, 768 and 1440 px.',
+        footnote: 'Lighthouse, three runs each on phone and desktop, staging build and live site, 10 December 2026. Widths checked at 390, 768 and 1440 px.',
       },
       {
         kind: 'did',
@@ -505,14 +506,15 @@ export const PROGRAMMES: Programme[] = [
           eyebrow: 'Part one',
           title: 'Website',
           items: [
-            'Rebuilt the site as plain pages on Cloudflare: Home, Services and six trade pages, Portfolio and three case studies, Gallery, About and Contact.',
+            'Rebuilt the site on EmDash and Cloudflare: Home, Services and six trade pages, Portfolio and three case studies, Gallery, About, Contact and Privacy.',
             'Opened the homepage on the Theatre Royal Haymarket, one of their own jobs, with a line on who they work for.',
             'Drew a map of 13 jobs around Charing Cross. Choose a building to see what was done there.',
             'Wrote case studies that answer a contractor’s questions: where, for whom, when, which trades, and which finishes, down to the paint and the gold leaf.',
             'Gave each of the six trades its own page, so specialist work can be found on its own.',
             'Turned the gallery into before-and-after comparisons and a photo wall that filters by trade.',
             'Put the phone number, accreditations and the capability statement within one tap of every page.',
-            'Checked all 15 pages at phone, tablet and desktop widths. None scrolls sideways.',
+            'Served every photograph at the size it is drawn, hosted the fonts with the site and cached pages close to the visitor. The homepage is about a third of the old one’s download.',
+            'Checked all 16 pages at phone, tablet and desktop widths. None scrolls sideways.',
           ],
           detail: {
             picture: phoneShot('hugh-anthony/phone-map-after', 'The map of the work on a phone: numbered pins on the streets of St James’s and Westminster'),
@@ -522,12 +524,12 @@ export const PROGRAMMES: Programme[] = [
         },
         panels: {
           eyebrow: 'Part two',
-          title: 'To come',
+          title: 'Running it',
           items: [
-            { title: 'Editing', text: 'A simple editor, EmDash, so the team can add a finished job from a phone: photos, building, trades, a short summary, then publish.', stamp: 'Planned' },
-            { title: 'Search', text: 'An audit of how the firm shows up on Google, and the searches contractors actually type, like listed building decorator or sash window repair.', stamp: 'Planned' },
-            { title: 'Analytics', text: 'Privacy-friendly counts of visits, calls, tender enquiries and capability statement downloads, gone through together after the first month.', stamp: 'Planned' },
-            { title: 'A new mark', text: 'A logo drawn from their own buildings, with matching icons for each trade.', stamp: 'In progress' },
+            { title: 'Editing', text: 'Projects, testimonials and enquiries live in EmDash. Add a finished job with its photos and trades, tick “full case study”, and it gets its own page.', stamp: 'On staging' },
+            { title: 'Search', text: 'A sitemap, a written description and share picture for every page, and company details for search engines, switched on with the new domain.', stamp: 'Built' },
+            { title: 'Analytics', text: 'Counts of enquiries, calls, emails and capability statement downloads. Nothing loads until a visitor chooses Allow.', stamp: 'Off till launch' },
+            { title: 'A new mark', text: 'Four directions drawn from their own buildings, each with matching icons for the trades, for the team to choose between.', stamp: 'In progress' },
           ],
         },
       },
@@ -590,7 +592,7 @@ export const PROGRAMMES: Programme[] = [
         id: 'outcome',
         title: 'Where it stands',
         items: [
-          'All 15 pages built and working, ahead of launch.',
+          'All 16 pages built on the CMS and running on staging.',
           'Soft launch planned for the first half of January 2027, for the team to try it.',
           'Full launch at the end of January, with the first month’s numbers.',
         ],

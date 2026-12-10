@@ -176,12 +176,12 @@ export const HEADLINERS: Headliner[] = [
     title: { wide: ['Hugh Anthony'], phone: ['Hugh', 'Anthony'] },
     kind: 'Website rebuild',
     detail: 'Painting, decorating and window restoration',
-    stamp: 'Working build',
+    stamp: 'On staging',
     headline: ["Commercial and heritage decoration for London's finest buildings. Est. 2000."],
     figures: [
-      { value: '0', unit: 'px', text: 'sideways scroll on all 15 pages, phone to desktop. The old site ran 213 px over on a tablet.' },
+      { value: '2.2', unit: 's', text: 'to load the homepage on a phone. The old site took about 4\u00a0s, at nearly three times the weight.' },
+      { value: '0', unit: 'px', text: 'sideways scroll on all 16 pages, phone to desktop. The old site ran 213 px over on a tablet.' },
       { value: '6', text: 'trade pages, each with its own address. The old site put every trade on one page.' },
-      { value: '13', text: 'London buildings on a map of the work. Choose one to see what was done there.' },
     ],
     comparator: {
       nowLabel: 'Working build',
@@ -213,7 +213,7 @@ export const HEADLINERS: Headliner[] = [
     },
     paste: {
       title: 'Hugh Anthony',
-      caption: 'Working build · 15 pages · launch planned for January 2027',
+      caption: 'On staging · 16 pages · launch planned for January 2027',
       picture: shot('hugh-anthony/home-after', ''),
     },
     card: { background: '#1F3D33', ink: '#E6E0D2' },
